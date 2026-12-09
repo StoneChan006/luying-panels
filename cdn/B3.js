@@ -227,7 +227,7 @@ h+=_swBot(it,act,tg);
 var _sil=_swOn(it,act,tg,12);var _cxG=_findG(['音色']);h+='<div class="ljRow2"><div class="ljRSlot">'
 +'<span class="ljMs"'+(_sil?' style="opacity:.38;pointer-events:none"':'')+'><span class="ljSL">密度</span><span class="ljSV" onclick="LJ.rdmenu(\''+it.key+'\','+act+',this)" title="点击换选">'+esc(S.rdc[it.key+'_'+act]||DENS[(S.rd[it.key+'_'+act]===undefined?2:S.rd[it.key+'_'+act])])+'</span></span>'
 +'<span class="ljMs"'+(_sil?' style="opacity:.38;pointer-events:none"':'')+'><span class="ljSL">语速</span><span class="ljSV" onclick="LJ.rcmenu(\''+it.key+'\','+act+',this)" title="点击换选">'+esc(S.rcc[it.key+'_'+act]||PACE[(S.rc[it.key+'_'+act]===undefined?2:S.rc[it.key+'_'+act])])+'</span></span>'
-+(_cxG?_mslot(_cxG):'')+'</div></div>';
++(_cxG?_mslot(_cxG):'')+_one(_findG(['口吻']))+'</div></div>';
 h+='</div></div>';
 return h;}
 // 身份候选：每期按上游材料重写（按主演/配角/龙套分池）
