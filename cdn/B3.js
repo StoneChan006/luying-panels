@@ -220,7 +220,7 @@ function _pair(lA,lB){
 }
 h+='<div class="ljRSlot">'+_one(_findG(['身份']))+_one(_findG(['担当','定位']))+_one(_findG(['设定']))+_one(_findG(['功能']))+'</div>';
 h+=_swBot(it,act,tg);
-var _sil=_swOn(it,act,tg,12);var _cxG=_findG(['语境','音色']);h+='<div class="ljRow2"><div class="ljRSlot">'
+var _sil=_swOn(it,act,tg,12);var _cxG=_findG(['音色']);h+='<div class="ljRow2"><div class="ljRSlot">'
 +'<span class="ljMs"'+(_sil?' style="opacity:.38;pointer-events:none"':'')+'><span class="ljSL">密度</span><span class="ljSV" onclick="LJ.rdmenu(\''+it.key+'\','+act+',this)" title="点击换选">'+esc(S.rdc[it.key+'_'+act]||DENS[(S.rd[it.key+'_'+act]===undefined?2:S.rd[it.key+'_'+act])])+'</span></span>'
 +'<span class="ljMs"'+(_sil?' style="opacity:.38;pointer-events:none"':'')+'><span class="ljSL">语速</span><span class="ljSV" onclick="LJ.rcmenu(\''+it.key+'\','+act+',this)" title="点击换选">'+esc(S.rcc[it.key+'_'+act]||PACE[(S.rc[it.key+'_'+act]===undefined?2:S.rc[it.key+'_'+act])])+'</span></span>'
 +(_cxG?_mslot(_cxG):'')+'</div></div>';
