@@ -202,6 +202,13 @@ function _mslot(g){
   }
   return '<span class="ljMs">'+o+'</span>';
 }
+function _one(g){
+  if(!g)return '';
+  var sel=S.pools[g.key]||[];
+  var v=sel[0]||(g.rec&&g.rec[0])||'';
+  if(!v)return '<span class="ljSL">'+esc(g.label)+'</span><span class="ljAdd" onclick="LJ.rslotAdd(\''+g.key+'\')">＋</span>';
+  return '<span class="ljMs"><span class="ljSL">'+esc(g.label)+'</span><span class="ljSV'+(LK2?' ljFz2':'')+'" title="点击换选（单项）" onclick="LJ.rslot(\''+g.key+'\',0,this)">'+esc(v)+'</span></span>';
+}
 function _findG(labels){var r=null;(tg.groups||[]).forEach(function(g){if(!r&&labels.indexOf(g.label)>=0)r=g;});return r;}
 function _pair(lA,lB){
   var A=_findG(lA),B=_findG(lB);
@@ -211,7 +218,8 @@ function _pair(lA,lB){
   }
   return '<div class="ljRSlot">'+_mslot(A)+_mslot(B)+'</div>';
 }
-h+=_pair(['身份'],['定位','性格']);
+h+='<div class="ljRSlot">'+_one(_findG(['身份']))+_one(_findG(['担当','定位']))+'</div>';
+h+='<div class="ljRSlot">'+_one(_findG(['设定']))+_mslot(_findG(['功能']))+'</div>';
 h+=_swBot(it,act,tg);
 var _sil=_swOn(it,act,tg,12);var _cxG=_findG(['语境','音色']);h+='<div class="ljRow2"><div class="ljRSlot">'
 +'<span class="ljMs"'+(_sil?' style="opacity:.38;pointer-events:none"':'')+'><span class="ljSL">密度</span><span class="ljSV" onclick="LJ.rdmenu(\''+it.key+'\','+act+',this)" title="点击换选">'+esc(S.rdc[it.key+'_'+act]||DENS[(S.rd[it.key+'_'+act]===undefined?2:S.rd[it.key+'_'+act])])+'</span></span>'
