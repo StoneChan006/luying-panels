@@ -82,7 +82,7 @@ var FT=[
   ['catch','口头禅','text',null]
 ];
 var CARDS=[
-  {no:1,kind:'主角',name:'芊里',ro:{'name': '芊里', 'cast': '主演', 'sex': '女', 'fm': ['人形', '肉体', '猫', '无', '娘'], 'intro': '爱收集旧物是仪式感，却离不开新鲜事物'},
+  {no:1,kind:'主角',name:'角色A',ro:{'name': '角色A', 'cast': '主演', 'sex': '女', 'fm': ['人形', '肉体', '猫', '无', '娘'], 'intro': '爱收集旧物是仪式感，却离不开新鲜事物'},
    v:{intro:'爱收集旧物是仪式感，却离不开新鲜事物',gender:'女',age:'18-24',face:'亚洲',shape:'瓜子脸',hairS:'波波头·狼切',hairL:'齐肩',hairT:'金橘',hairF:'干净利落',build:'纤细',makeup:'清新淡妆',skin:'暖白',clothS:'简约质感系',clothK:'基础肉色抹胸内裤',clothB:'赤脚',clothA:['无'],featOut:['猫耳'],rp:['锋利','娇憨','飒爽','优雅'],cxP:'乖巧',capP:'演技@max',capL:'厨艺@废',capC:'逻辑@废',cxN:'叛逆',trait:['懒散','疏离'],feat:['毒舌','感知强','真性情','可盐可甜','奶凶','玩心重'],lang1:'国语',vRange:'中高',vTimbre:'清亮',vPhonation:'真声',vSpeed:'偏快',vVolume:'中',vTrait:'少女',vState1:'松弛',vState2:'尖锐',catch:'（粤语）傻的吗'}},
   {no:2,kind:'配角',name:'示例·仿生体',ro:{'name':'示例·仿生体','cast':'配角','sex':'中性','fm':['人形','仿生体','无','无','人'],'intro':'刚出厂就学会吐槽的量产机'},
    v:{intro:'刚出厂就学会吐槽的量产机',gender:'中性',age:'25-30',featOut:['机械纹路']}}

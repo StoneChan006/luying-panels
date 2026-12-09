@@ -274,7 +274,7 @@ var H=ro.hero||(ro.hero={img:false});
 /* 服装行显示条件：风格 ∈ AI 推荐项（选池里其他项 → 收起套 · 不显示即不回传） */
 var _si=-1;ro.fields.forEach(function(f,i){if(f.label==='风格')_si=i;});
 var _showWear=(_si<0)?true:styleInRec('rf_'+it.k+'_'+act+'_'+_si);
-var _noWear=!!ro.noWear;   /* 角色库判定为无服装（不出镜）：第二组整组不出，避免误导 */
+var _noWear=!!ro.noWear;   /* 角色库明写「服装不使用」：第二组整组不出，避免误导（POV 叙述者≠无服装） */
 var h='<div class="ljTabs">';
 it.tabs.list.forEach(function(r,i){h+='<span class="ljTab'+(act===i?' act':'')+'" onclick="LJ.rtab(\''+it.k+'\','+i+')">'+esc(r.label)+'</span>';});
 h+='</div><div class="ljSRow">';
