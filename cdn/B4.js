@@ -235,7 +235,9 @@ W2[ln.tw]={c:(ln.byRole&&ln.byRole[ln.rv])||[ln.tv],v:ln.tv,roleV:ln.rv,roleKey:
  var _tk=ln.tw+'_t',_ak=ln.tw+'_a',_gk=ln.tw+'_g';
  W2[_tk]={c:['对白','画外音','内心VO','旁白','解说','VO','歌声'],v:(ln.tvType||'对白')};WOWN[_tk]=it.k;
  W2[_ak]={c:['轻淡','优雅','高能','狡猾','生活化','害羞','吞吐'],v:(ln.tvTone||'生活化')};WOWN[_ak]=it.k;
- W2[_gk]={c:['呐喊','低落','悲悯','喜乐','苦涩','愤怒','哽咽','怅然'],v:(ln.tvFeel||'低落')};WOWN[_gk]=it.k;});});});
+ W2[_gk]={c:['呐喊','低落','悲悯','喜乐','苦涩','愤怒','哽咽','怅然'],v:(ln.tvFeel||'低落')};WOWN[_gk]=it.k;
+ var _sk=ln.tw+'_s';
+ W2[_sk]={c:['缓','中','快','随段落变速'],v:(ln.tvSpeed||'中')};WOWN[_sk]=it.k;});});});
 if(it.bgm&&it.bgm.styleDef){var _sd=it.bgm.styleDef,_sl=[];
   if(_sd.v)_sl.push(_sd.v);
   (_sd.rec||[]).forEach(function(x){if(_sl.indexOf(x)<0)_sl.push(x);});
@@ -406,11 +408,11 @@ var lb=sc.label?('场景'+sc.label):'场景';
 out.push('▪ '+g.no+' ｜ '+gtitle(gi,g.title)+' ｜ '+lb+' ｜ 场景高阶='+(sc.hi?'开（E3 场景卡）':'关')+' ｜ 场景='+(sc.hi?'（本套进 E3 精修 · 回填后补）':scnLine(it,sc)));});
 g.rows.forEach(function(r,ri){
 var _L2=(r.lines&&r.lines.length)?r.lines:(r.line?[r.line]:[]);
-var say=_L2.map(function(ln){return wval(ln.rw)+'（'+wval(ln.tw+'_t')+'，'+wval(ln.lw)+'）：「'+String(wval(ln.tw)).replace(/[「」]/g,'')+'」';}).join('');
+var say=_L2.map(function(ln){return wval(ln.rw)+'（'+wval(ln.tw+'_t')+'，'+wval(ln.lw)+'，'+wval(ln.tw+'_a')+'，'+wval(ln.tw+'_g')+'，'+wval(ln.tw+'_s')+'）：「'+String(wval(ln.tw)).replace(/[「」]/g,'')+'」';}).join('');
 var ftx=S.tx[it.k+'|t'+gi+'_'+ri];out.push(g.no+'｜'+r.m+'｜'+rowText(gi,ri,r.t)+'｜'+(say?('台词='+say):(ftx?('自由文本='+ftx):'台词=无')));});
 });
 return out;}
-function lnh(ln){return '<span class="ljW" onclick="LJ.sw(\''+ln.rw+'\',this)" title="选择角色（台词候选随角色切换）">'+esc(wval(ln.rw))+'</span><span class="ljSL">（</span><span class="ljW" onclick="LJ.sw(\''+ln.tw+'_t\',this)" title="台词类型：对白／画外音／内心VO／旁白／解说／VO／歌声">'+esc(wval(ln.tw+'_t'))+'</span><span class="ljSL">，</span><span class="ljW" onclick="LJ.sw(\''+ln.lw+'\',this)" title="选择语言（B5 分镜台词按此语言翻译）">'+esc(wval(ln.lw))+'</span><span class="ljSL">）：</span><span class="ljW" onclick="LJ.sw(\''+ln.tw+'\',this)" title="台词换选（候选随角色切换）">'+esc(wval(ln.tw))+'</span>';}
+function lnh(ln){return '<span class="ljW" onclick="LJ.sw(\''+ln.rw+'\',this)" title="选择角色（台词候选随角色切换）">'+esc(wval(ln.rw))+'</span><span class="ljSL">（</span><span class="ljW" onclick="LJ.sw(\''+ln.tw+'_t\',this)" title="台词类型：对白／画外音／内心VO／旁白／解说／VO／歌声">'+esc(wval(ln.tw+'_t'))+'</span><span class="ljSL">，</span><span class="ljW" onclick="LJ.sw(\''+ln.lw+'\',this)" title="选择语言（B5 分镜台词按此语言翻译）">'+esc(wval(ln.lw))+'</span><span class="ljSL">，</span><span class="ljW" onclick="LJ.sw(\''+ln.tw+'_a\',this)" title="语气（B5 台词五要素之一 · 随句交下去）">'+esc(wval(ln.tw+'_a'))+'</span><span class="ljSL">，</span><span class="ljW" onclick="LJ.sw(\''+ln.tw+'_g\',this)" title="语感（B5 台词五要素之一 · 随句交下去）">'+esc(wval(ln.tw+'_g'))+'</span><span class="ljSL">，</span><span class="ljW" onclick="LJ.sw(\''+ln.tw+'_s\',this)" title="语速（B5 台词五要素之一 · 默认继承 B3 角色卡）">'+esc(wval(ln.tw+'_s'))+'</span><span class="ljSL">）：</span><span class="ljW" onclick="LJ.sw(\''+ln.tw+'\',this)" title="台词换选（候选随角色切换）">'+esc(wval(ln.tw))+'</span>';}
 function tline(k,v){S.tx[k]=v;}
 function join2(v,sep){if(v==null)return '—';if(Array.isArray(v)){var a=v.filter(function(x){return !!x;});return a.length?a.join(sep):'—';}return String(v)||'—';}
 function bgmVoice(sg){
