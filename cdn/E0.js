@@ -81,7 +81,8 @@ if(p.mode==='创建角色'){
 }
  if(p.edit){var _names=((DATA.roles&&DATA.roles.tabs&&DATA.roles.tabs.length)?DATA.roles.tabs.map(function(t){return String(t.label||'').replace(/\*/g,'');}):['角色A','角色B']);
   if(!p.meta)p.meta={};if(!p.removed)p.removed={};_names=_names.filter(function(n){return !p.removed[n];});
-  var _DEF={'角色A':{g:'女',k:'人类',mf:['人形','肉体','猫','无','娘'],lo:'普通',age:'18-24',c:'主演',intro:'爱收集旧物是仪式感，却离不开新鲜事物'},'角色B':{g:'男',k:'人类',mf:['人形','肉体','无','无','人'],lo:'普通',age:'25-30',c:'配角',intro:'一本正经胡说八道的鼻祖'}};
+  var _DEF={};((DATA.roles&&DATA.roles.tabs)||[]).forEach(function(t){var _nm=String(t.label||'').replace(/\*/g,'');if(_nm&&t.meta)_DEF[_nm]=t.meta;});
+  if(!Object.keys(_DEF).length)_DEF={'角色A':{g:'女',k:'人类',mf:['人形','肉体','猫','无','娘'],lo:'普通',age:'18-24',c:'主演',intro:'爱收集旧物是仪式感，却离不开新鲜事物'},'角色B':{g:'男',k:'人类',mf:['人形','肉体','无','无','人'],lo:'普通',age:'25-30',c:'配角',intro:'一本正经胡说八道的鼻祖'}};
   _names.forEach(function(nm){if(!p.meta[nm])p.meta[nm]=_DEF[nm]||{g:'中性',k:'人类',lo:'邻家女孩',age:'25-30',c:'龙套',intro:''};});
   h+='<div class="ljGRp">修改角色 · 勾选后右侧编辑</div>';
   _names.forEach(function(nm){var on=(p.edits&&p.edits[nm])?true:false;var m=p.meta[nm]||{g:'女',k:'猫娘',c:'主演'};
