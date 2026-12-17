@@ -208,7 +208,7 @@ var bd=ROOT.querySelector('.ljBd'),ovl=ROOT.querySelector('.ljOvl'),moB=ROOT.que
 ROOT.querySelector('.ljTt').textContent=DATA.title;
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function escAttr(s){return esc(s).replace(/"/g,'&quot;');}
-function cp(x){return JSON.parse(JSON.stringify(x));}
+function cp(x){return x===undefined?undefined:JSON.parse(JSON.stringify(x));}   /* 2026-12-17: 缺省字段（如无 bgm 项）不得让 snapshot 崩掉 */
 /* 语言全池：与 template/pool/b4_池.txt「人声·语言」同口径（去掉「无语系」）。
    推荐 6–8 项走单列（数据 ln.lc），更多…走双栏：左华语·方言／右外语 */
 var LANG_POOL=[
@@ -1129,10 +1129,10 @@ BOPEN['segs'+si]=!BOPEN['segs'+si];
 renderItem('bgm');updMain();}
 function sed(fk,v){S.ed[fk]=v;}
 function ed(key,v){S.ed[key]=v;}
-function snapshot(){return {pick:cp(S.pick),sty:cp(S.sty),rA:cp(S.rA),bA:cp(S.bA),bSw:cp(S.bSw),bPk:cp(S.bPk),bat:cp(S.bat),ed:cp(S.ed),mw:cp(S.mw),bgm:cp((ITEMS['bgm']||{}).bgm),gScn:cp((ITEMS['story']&&ITEMS['story'].groups||[]).map(function(g){return g.scenes||[];}))};}
+function snapshot(){return {pick:cp(S.pick),sty:cp(S.sty),rA:cp(S.rA),bA:cp(S.bA),bSw:cp(S.bSw),bPk:cp(S.bPk),bat:cp(S.bat),ed:cp(S.ed),mw:cp(S.mw),bgm:cp(ITEMS['bgm']&&ITEMS['bgm'].bgm),gScn:cp((ITEMS['story']&&ITEMS['story'].groups||[]).map(function(g){return g.scenes||[];}))};}
 function pushUndo(){S.undo.push(snapshot());if(S.undo.length>60)S.undo.shift();}
 function undo(){var ae=document.activeElement;if(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'))return;if(!S.undo.length)return;
-var x=S.undo.pop();S.pick=cp(x.pick);S.sty=cp(x.sty||{});S.rA=cp(x.rA);S.bA=cp(x.bA);S.bSw=cp(x.bSw);S.bPk=cp(x.bPk);S.bat=cp(x.bat);S.ed=cp(x.ed);S.mw=cp(x.mw);if(x.gScn&&ITEMS['story'])ITEMS['story'].groups.forEach(function(g,i){g.scenes=cp(x.gScn[i]||[]);});if(x.bgm&&ITEMS['bgm'])ITEMS['bgm'].bgm=cp(x.bgm);S.openB=null;renderAll();updMain();}
+var x=S.undo.pop();S.pick=cp(x.pick);S.sty=cp(x.sty||{});S.rA=cp(x.rA);S.bA=cp(x.bA);S.bSw=cp(x.bSw);S.bPk=cp(x.bPk);S.bat=cp(x.bat);S.ed=cp(x.ed);S.mw=cp(x.mw);if(x.gScn&&ITEMS['story'])ITEMS['story'].groups.forEach(function(g,i){g.scenes=cp(x.gScn[i]||[]);});if(x.bgm&&ITEMS['bgm']&&ITEMS['bgm'].bgm)ITEMS['bgm'].bgm=cp(x.bgm);S.openB=null;renderAll();updMain();}
 function lockSvg(on){return '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="'+(on?'#D9B75B':'#66707A')+'" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';}
 function keySvg(){return '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';}
 function bat(k){if(S.bat[k]!=null)return;S.openB=(S.openB===k?null:k);renderAll();
